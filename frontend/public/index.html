@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDPR//SCAN — Compliance Audit Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="eyebrow">NDPA 2023 · NDPR 2019</div>
+    <h1>NDPR <span style="color: var(--accent);">SCAN</span> PORTAL</h1>
+    <p>A framework for auditing Nigerian web portals against NDPR/NDPA principles.</p>
+
+    <div class="mode-toggle">
+      <button type="button" class="mode-btn active" id="singleModeBtn">Single scan</button>
+      <button type="button" class="mode-btn" id="batchModeBtn">Batch compare</button>
+    </div>
+
+    <form class="scan-form" id="scanForm">
+      <span class="prompt-symbol">&gt;</span>
+      <input type="text" id="urlInput" placeholder="target-domain.edu.ng" required autocomplete="off"
+        spellcheck="false" />
+      <button type="submit" id="scanBtn">Run scan</button>
+    </form>
+
+    <form class="scan-form" id="batchForm" style="display:none;">
+      <span class="prompt-symbol">&gt;</span>
+      <input type="text" id="batchInput" placeholder="futo.edu.ng, unn.edu.ng, unilag.edu.ng" autocomplete="off"
+        spellcheck="false" />
+      <button type="submit" id="batchBtn">Compare</button>
+    </form>
+
+    <div id="batchTable"></div>
+
+    <div id="scanLog"></div>
+    <div id="statusError"></div>
+
+    <div class="summary-card" id="summaryCard"></div>
+    <div id="results"></div>
+
+    <p class="empty-hint" id="emptyHint">Enter a domain above to run a 17-point compliance scan.</p>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
