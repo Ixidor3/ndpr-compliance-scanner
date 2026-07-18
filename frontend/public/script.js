@@ -1,5 +1,5 @@
 
-const API_BASE = 'http://localhost:4000';
+const API_BASE = 'https://ndpr-compliance-scanner.onrender.com';
 
 const form = document.getElementById('scanForm');
 const urlInput = document.getElementById('urlInput');
