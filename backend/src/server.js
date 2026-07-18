@@ -5,7 +5,13 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://ndpr-compliance-scanner.vercel.app',
+    'http://localhost:3000',
+    'http://127.0.0.1:5500'
+  ]
+}));
 app.use(express.json());
 
 // Catches malformed JSON bodies (e.g. a trailing comma or missing quote)
